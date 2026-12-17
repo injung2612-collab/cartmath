@@ -25,18 +25,31 @@
     el.textContent = String(new Date().getFullYear());
   });
 
-  /* ---- affiliate placeholders ---- */
+  /* ---- affiliate links: live link when configured, hidden while empty ----
+     A partner with no link in config.js gets no button at all, so visitors
+     never see a dead "#" link. Adding the link brings the button back. */
   document.querySelectorAll("[data-affiliate]").forEach(function (a) {
     var key = a.getAttribute("data-affiliate");
     var url = cfg.affiliates && cfg.affiliates[key];
     if (url) {
       a.setAttribute("href", url);
+      a.setAttribute("rel", "sponsored nofollow noopener");
       a.removeAttribute("data-placeholder");
+      a.removeAttribute("title");
+      a.hidden = false;
+      a.style.display = "";
     } else {
-      a.setAttribute("href", "#");
       a.setAttribute("data-placeholder", "true");
-      a.setAttribute("title", "Partner link — replace in assets/js/config.js");
+      a.removeAttribute("href");
+      a.hidden = true;
+      a.style.display = "none";
     }
+  });
+
+  /* Hide a partner button row that ended up with no visible link. */
+  document.querySelectorAll(".partner .actions").forEach(function (row) {
+    var visible = row.querySelector("[data-affiliate]:not([hidden])");
+    if (!visible) row.style.display = "none";
   });
 
   /* ---- contact email ---- */
