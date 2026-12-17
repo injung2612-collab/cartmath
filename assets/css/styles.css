@@ -331,6 +331,8 @@ table.data td.rank{white-space:nowrap}
 @media (max-width:560px){.cmp-head{display:none}}
 
 /* ---------- ads / partners ---------- */
+/* AdSense unit 코드(<ins>)를 넣을 때는 아래 규칙을 지우세요 — 지금은 방문자에게 보이는 자리표시자만 숨깁니다. */
+.ad-slot{display:none}
 .ad-slot{margin:26px 0}
 .ad-slot .ad-label{
   display:block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
