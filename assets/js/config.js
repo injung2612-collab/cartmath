@@ -5,7 +5,7 @@ window.CARTMATH_CONFIG = {
   // Affiliate / cashback partner links. A partner with an empty link is hidden
   // on every page (no dead "#" button); fill the link in and it comes back.
   affiliates: {
-    rakuten: "",
+    rakuten: "https://www.rakuten.com/r/INJUNG49",
     topcashback: "https://www.topcashback.com/ref/injung%20kim"
   }
 };
