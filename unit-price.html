@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Price &amp; Bundle Value Comparator (per oz) | CartMath</title>
+<meta name="description" content="Compare two packs by unit price — per ounce, per fl oz, per sheet or per item — and see how much more the smaller one really costs per unit.">
+<link rel="canonical" href="https://injung2612-collab.github.io/cartmath/unit-price.html">
+<meta name="theme-color" content="#0d6b5b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CartMath">
+<meta property="og:title" content="Unit Price &amp; Bundle Value Comparator">
+<meta property="og:description" content="Is the family pack really cheaper? Compare price per ounce, per sheet or per item in seconds.">
+<meta property="og:url" content="https://injung2612-collab.github.io/cartmath/unit-price.html">
+<meta property="og:image" content="https://injung2612-collab.github.io/cartmath/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Unit Price and Bundle Value Comparator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "url": "https://injung2612-collab.github.io/cartmath/unit-price.html",
+  "description": "Calculates price per ounce, fluid ounce, sheet, item, square foot or foot for two to six packages and ranks them by value.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I work out price per ounce?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Divide the package price by the number of ounces in it. A $5.99 24 oz pack is $0.2496 per ounce; a $3.49 12 oz pack is $0.2908 per ounce, so the larger pack is about 16.5% cheaper per ounce." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the bigger pack always cheaper per unit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Unit pricing on larger packs is usually lower but not always, especially during promotions, when a small pack on sale can beat a large one at full price." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare ounces of weight with fluid ounces?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Ounces of weight and fluid ounces measure different things, so they are ranked in separate groups here. Compare weight with weight and volume with volume." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good unit price for paper towels?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There is no universal number, because sheet size and ply vary. Compare price per square foot instead of per sheet across brands, and per sheet only within one brand." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="CartMath home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+          <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+          <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+        </svg>
+      </span>
+      <span>Cart<b>Math</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="size-converter.html">Size Converter</a>
+      <a href="discount-calculator.html">Discount &amp; Tax</a>
+      <a href="unit-price.html" aria-current="page">Unit Price</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap" style="padding-top:34px">
+    <span class="tag">Unit price</span>
+    <h1>Unit price &amp; bundle value comparator</h1>
+    <p class="lede" style="max-width:64ch">Two packs, different sizes, different prices, and a shelf-tag unit price you have to squint at. Enter both and see which one is cheaper per ounce — and by how much.</p>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="tool-layout">
+
+      <!-- ============ inputs ============ -->
+      <form class="panel" id="cmp" novalidate>
+        <h2>What are you comparing?</h2>
+        <p class="panel-sub">Up to six items. Units of weight, volume and count are ranked separately.</p>
+
+        <div class="cmp-head" aria-hidden="true">
+          <span>Item</span><span>Price</span><span>Size</span><span>Unit</span><span></span>
+        </div>
+        <div id="items"></div>
+
+        <button type="button" class="btn btn-ghost btn-sm mt1" id="addItem">+ Add another item</button>
+
+        <div class="callout" style="margin-bottom:0">
+          <p class="small" style="margin:0"><strong>Bundle trick:</strong> if a pack is “2 for $9”, either enter the bundle price and double the size (e.g. $9 for 24 oz), or compare one pack at $4.50 for 12 oz.</p>
+        </div>
+      </form>
+
+      <!-- ============ result ============ -->
+      <div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <span class="k">Best value</span>
+            <div class="v" id="bestPrice">—</div>
+          </div>
+          <div class="result-body">
+            <p style="margin:0 0 6px"><strong id="bestName">—</strong></p>
+            <p class="small" id="bestNote" style="margin:0"></p>
+          </div>
+        </div>
+
+        <div class="panel mt2">
+          <h2>Item by item</h2>
+          <div class="table-wrap table-compact" id="cmpTable"></div>
+          <p class="small" id="cmpNote" style="margin:12px 0 0"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADSENSE: paste a responsive AdSense unit inside .ad-box -->
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-box leaderboard">Ad space · 728×90 leaderboard (320×100 on mobile)</div>
+    </aside>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The only formula you need</h2>
+        <div class="callout">
+          <p style="margin:0;font-size:1.02rem"><strong>Unit price = price ÷ package size</strong>, with the size converted to one unit (all ounces, all grams, all items).</p>
+        </div>
+        <p>Then compare the unit prices, never the sticker prices. A 24 oz jar at $5.99 is $0.2496 per ounce. A 12 oz jar at $3.49 is $0.2908 per ounce. The big jar looks like it costs $2.50 more; in fact it buys the same product for about 16.5% less per ounce — the small jar costs $0.041 more per ounce.</p>
+
+        <div class="table-wrap">
+          <table class="data">
+            <caption>Three comparisons that catch people out</caption>
+            <thead><tr><th>Case</th><th>Small pack</th><th>Large pack</th><th>Winner</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Coffee, whole bean</td>
+                <td>12 oz · $9.99 → $0.833/oz</td>
+                <td>2 lb (32 oz) · $24.99 → $0.781/oz</td>
+                <td>Large, by 6%</td>
+              </tr>
+              <tr>
+                <td>Paper towels</td>
+                <td>2 rolls · $4.49 · 100 sheets</td>
+                <td>6 rolls · $12.99 · 300 sheets</td>
+                <td>Nearly equal per sheet — check sheet size</td>
+              </tr>
+              <tr>
+                <td>Laundry detergent</td>
+                <td>32 fl oz · $8.49 → $0.265/fl oz</td>
+                <td>90 fl oz · $19.99 → $0.222/fl oz</td>
+                <td>Large, by 16%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>When the bigger pack loses</h3>
+        <p>Unit prices on large packs are normally lower, but three situations break the rule:</p>
+        <ul>
+          <li><strong>A promotion on the small size.</strong> A “buy 2, save $3” on 12 oz packs can beat the 24 oz at full price.</li>
+          <li><strong>Concentrated versions.</strong> A 32-load bottle of concentrate and a 64-load bottle of regular detergent cannot be compared by fluid ounces — compare cost per load instead.</li>
+          <li><strong>Waste.</strong> A unit price only wins if you finish the product. Two litres of sauce at a lower price per litre is the expensive option if half is thrown out.</li>
+        </ul>
+
+        <h3>Reading the shelf tag</h3>
+        <p>In the US, most grocery shelf tags print a unit price in the corner — often in smaller type than the price. Two warnings: the base unit is not standardised across categories (you will see per ounce, per 100 count, per square foot), and the tag is not always updated when a promotion starts. When both packs are in front of you, the calculator is faster than the tag.</p>
+
+        <h2>Questions people ask</h2>
+        <details class="faq" open>
+          <summary>How do I work out price per ounce?</summary>
+          <div class="faq-body"><p>Price ÷ ounces. A $5.99 pack of 24 oz is $0.2496 per ounce. If the label is in pounds, multiply by 16 first — 2 lb is 32 oz.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Is the bigger pack always cheaper per unit?</summary>
+          <div class="faq-body"><p>No. It usually is, but promotions on small sizes, shrinkflation and size changes during a redesign can flip it. That is exactly what the comparator is for.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Can I compare ounces of weight with fluid ounces?</summary>
+          <div class="faq-body"><p>No — one measures mass and the other volume, and they only coincide for water-like liquids. This tool ranks them in separate groups.</p></div>
+        </details>
+        <details class="faq">
+          <summary>What is a good unit price for paper towels?</summary>
+          <div class="faq-body"><p>Compare price per square foot across brands, because sheet size and ply differ. Within one brand, price per sheet is fine.</p></div>
+        </details>
+
+        <p class="updated">Last reviewed <time datetime="2026-12-17">17 December 2026</time>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="partner">
+      <div>
+        <h3>Buying the bulk pack online?</h3>
+        <p>Cashback portals often pay more on household and bulk categories than on the same item bought in store.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-ghost" href="#" data-affiliate="rakuten" rel="sponsored nofollow">Rakuten</a>
+        <a class="btn btn-ghost" href="#" data-affiliate="topcashback" rel="sponsored nofollow">TopCashback</a>
+      </div>
+      <p class="disclosure">Partner links: we may earn a commission when you shop through them, at no extra cost to you.</p>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html" aria-label="CartMath home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+              <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+              <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+            </svg>
+          </span>
+          <span>Cart<b>Math</b></span>
+        </a>
+        <p>Free shopping calculators for sizes, stacked discounts and unit pricing. Everything runs in your browser — nothing you type is sent to a server.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="size-converter.html">Size converter</a></li>
+          <li><a href="discount-calculator.html">Discount &amp; sales tax</a></li>
+          <li><a href="unit-price.html">Unit price comparator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CartMath.</span>
+      <span>Some outbound links are partner links — <a href="privacy.html#affiliate">affiliate disclosure</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/unit-price.js"></script>
+</body>
+</html>

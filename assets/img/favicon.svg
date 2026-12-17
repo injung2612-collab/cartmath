@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CartMath">
+  <rect width="64" height="64" rx="15" fill="#0d6b5b"/>
+  <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 16h5l5 21a4 4 0 0 0 3.9 3h15.4a4 4 0 0 0 3.9-3.1L50 24H19"/>
+  </g>
+  <circle cx="27" cy="49" r="3.2" fill="#ffffff"/>
+  <circle cx="43" cy="49" r="3.2" fill="#ffffff"/>
+</svg>

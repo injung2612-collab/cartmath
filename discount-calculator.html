@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stackable Discount &amp; Sales Tax Calculator | CartMath</title>
+<meta name="description" content="Stack an extra coupon on a sale price, add US state sales tax and shipping, and see the real final cost plus exactly how much you saved.">
+<link rel="canonical" href="https://injung2612-collab.github.io/cartmath/discount-calculator.html">
+<meta name="theme-color" content="#0d6b5b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CartMath">
+<meta property="og:title" content="Stackable Discount &amp; Sales Tax Calculator">
+<meta property="og:description" content="20% off plus a 15% coupon plus 7.25% tax — see the real total and the real saving, in one screen.">
+<meta property="og:url" content="https://injung2612-collab.github.io/cartmath/discount-calculator.html">
+<meta property="og:image" content="https://injung2612-collab.github.io/cartmath/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Stackable Discount and Sales Tax Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "url": "https://injung2612-collab.github.io/cartmath/discount-calculator.html",
+  "description": "Stacks multiple percentage or dollar coupons on a sale price and adds US state sales tax, local tax and shipping to show the final cost and total savings.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does 20% off plus an extra 20% off mean 40% off?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The second discount applies to the already-reduced price, so you pay 80% of 80% — 64% of the original, which is 36% off, not 40%." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is sales tax calculated before or after the discount?",
+      "acceptedAnswer": { "@type": "Answer", "text": "After. In every state with a sales tax, tax is charged on the amount you actually pay, so a discount reduces the tax too." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use a percent-off coupon or a dollar-off coupon first?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If the store lets you choose the order, use the percentage first and the fixed amount last — the fixed amount then comes off an already smaller balance, which leaves you paying less. Stores usually apply them in a set order themselves." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which states have no sales tax?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Five states have no statewide sales tax: Alaska, Delaware, Montana, New Hampshire and Oregon. Some local areas inside Alaska and Montana still charge a local tax." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="CartMath home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+          <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+          <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+        </svg>
+      </span>
+      <span>Cart<b>Math</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="size-converter.html">Size Converter</a>
+      <a href="discount-calculator.html" aria-current="page">Discount &amp; Tax</a>
+      <a href="unit-price.html">Unit Price</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap" style="padding-top:34px">
+    <span class="tag">Discount &amp; sales tax</span>
+    <h1>Stackable discount &amp; sales tax calculator</h1>
+    <p class="lede" style="max-width:64ch">A sale price, an extra coupon, state tax and shipping — four numbers that stores present in three different places. Put them in once and see the amount that will actually leave your account.</p>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="tool-layout">
+
+      <!-- ============ inputs ============ -->
+      <form class="panel" id="disc" novalidate>
+        <h2>Your order</h2>
+        <p class="panel-sub">Defaults use a $100 item at 20% off with a 10% coupon in California — change anything.</p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="price">Price before discounts</label>
+            <input type="text" id="price" inputmode="decimal" value="100" autocomplete="off" aria-describedby="priceHint">
+            <span class="hint" id="priceHint">Full price, in dollars</span>
+          </div>
+          <div class="field">
+            <label for="saleVal">Store sale discount</label>
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:6px">
+              <input type="text" id="saleVal" inputmode="decimal" value="20" autocomplete="off" aria-label="Sale discount amount">
+              <select id="saleType" aria-label="Sale discount type">
+                <option value="pct">% off</option>
+                <option value="amt">$ off</option>
+              </select>
+            </div>
+            <span class="hint">The advertised sale, e.g. 20% off</span>
+          </div>
+        </div>
+
+        <div class="coupons-head">
+          <span class="label">Extra coupons</span>
+          <button type="button" class="btn-quiet" id="addCoupon">+ Add coupon</button>
+        </div>
+        <div id="coupons"></div>
+        <p class="hint" style="margin-top:-2px">Coupons apply one after another on the reduced price.</p>
+
+        <hr class="rule" style="margin:18px 0">
+
+        <h2 style="font-size:1rem;margin-bottom:12px">Tax &amp; shipping</h2>
+        <div class="field">
+          <label for="state">Delivery state (US sales tax)</label>
+          <select id="state"></select>
+          <span class="hint">State rate only — add the county or city portion below if you know it.</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field hidden">
+            <label for="customRate">Custom tax rate</label>
+            <input type="text" id="customRate" inputmode="decimal" value="0" autocomplete="off">
+            <span class="hint">Percent, e.g. 8.25</span>
+          </div>
+          <div class="field">
+            <label for="localRate">Local add-on</label>
+            <input type="text" id="localRate" inputmode="decimal" value="0" autocomplete="off">
+            <span class="hint">County / city %, optional</span>
+          </div>
+          <div class="field">
+            <label for="ship">Shipping</label>
+            <input type="text" id="ship" inputmode="decimal" value="0" autocomplete="off">
+            <span class="hint">Enter 0 for free shipping</span>
+          </div>
+        </div>
+
+        <label style="display:flex;gap:9px;align-items:flex-start;font-size:.9rem;margin:4px 0 14px;cursor:pointer">
+          <input type="checkbox" id="shipTaxed" style="width:18px;height:18px;min-height:0;margin-top:2px;flex:0 0 auto">
+          <span>Charge sales tax on shipping too <span class="hint" style="display:inline">(varies by state)</span></span>
+        </label>
+
+        <details style="border-top:1px solid var(--line);padding-top:12px">
+          <summary style="cursor:pointer;font-size:.88rem;font-weight:650;color:var(--ink)">Advanced: how percent coupons apply</summary>
+          <div class="field" style="margin-top:12px">
+            <label for="stackBasis">Percent coupons are calculated on</label>
+            <select id="stackBasis">
+              <option value="reduced">the reduced price (typical)</option>
+              <option value="original">the original price (some retailers)</option>
+            </select>
+            <span class="hint">A few stores apply every coupon to the full price. If your receipt differs from the total here, this is usually why.</span>
+          </div>
+        </details>
+      </form>
+
+      <!-- ============ result ============ -->
+      <div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <span class="k">Total you pay</span>
+            <div class="v" id="outTotal">$0.00</div>
+          </div>
+          <div class="result-body">
+            <div class="stack-sm" style="margin-bottom:14px">
+              <span class="savings-badge" id="outSaved">—</span>
+              <span class="small">Effective discount <strong id="outEff">—</strong></span>
+            </div>
+            <dl class="kv" id="breakdown"></dl>
+            <p class="small" id="outNote" style="margin:12px 0 0"></p>
+          </div>
+        </div>
+
+        <div class="panel mt2">
+          <h2>Was it a good deal?</h2>
+          <p class="small" style="margin-bottom:0">Compare the saving here with the price you'd pay for the same item at another store — including that store's tax and shipping, not just its sticker price. A 30% discount with $9.95 shipping can lose to a 20% discount with free shipping.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADSENSE: paste a responsive AdSense unit inside .ad-box -->
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-box leaderboard">Ad space · 728×90 leaderboard (320×100 on mobile)</div>
+    </aside>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="prose">
+        <h2>How stacked discounts really work</h2>
+        <p>“Take an extra 20% off already-reduced items” does not add the two percentages. Each discount is applied to what is left after the previous one, which is why retailers can advertise big stacked numbers without losing as much as shoppers assume.</p>
+
+        <div class="table-wrap">
+          <table class="data">
+            <caption>Worked example — $120 jacket, 30% off, extra 15% coupon, 7.25% tax</caption>
+            <thead><tr><th>Step</th><th class="num">Amount</th><th>What happened</th></tr></thead>
+            <tbody>
+              <tr><td>Sticker price</td><td class="num">$120.00</td><td>—</td></tr>
+              <tr><td>30% off</td><td class="num">$84.00</td><td>−$36.00</td></tr>
+              <tr><td>Extra 15% coupon</td><td class="num">$71.40</td><td>−$12.60 (15% of $84, not of $120)</td></tr>
+              <tr><td>Sales tax at 7.25%</td><td class="num">$76.58</td><td>+$5.18 (taxed on $71.40)</td></tr>
+              <tr class="hit"><td>You pay</td><td class="num">$76.58</td><td>40.5% off the sticker price, not 45%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Percent first, dollars last</h3>
+        <p>When a store lets you choose the order, take the percentage off first and the fixed amount last. On a $50 item with a 20%-off code and a $10-off code:</p>
+        <ul>
+          <li>Percent first: $50 → $40 → $30.</li>
+          <li>Dollar first: $50 → $40 → $32.</li>
+        </ul>
+        <p>Same two coupons, $2 difference. Most retailers apply codes in a fixed order, so the calculator's job is to predict the receipt, not to change it.</p>
+
+        <div class="callout">
+          <p><strong>Watch the exclusions.</strong> Coupons usually exclude gift cards, Apple products, clearance, and items already discounted more than a set percentage. A coupon that "fails" at checkout is often an exclusion, not an error.</p>
+        </div>
+
+        <h2 id="tax">Sales tax: after the discount, and sometimes on shipping</h2>
+        <p>In every US state that charges sales tax, the tax base is the price you actually pay after discounts. A $100 item at 25% off with 8% tax costs $81, not $75 plus $8 of tax on the full price.</p>
+        <dl class="definition">
+          <dt>Store coupon</dt>
+          <dd>Usually treated as a discount by the retailer: it lowers the price and therefore the tax.</dd>
+          <dt>Manufacturer coupon</dt>
+          <dd>Reimbursed to the store by the manufacturer, so in some states it does not reduce the taxable amount.</dd>
+          <dt>Shipping</dt>
+          <dd>Taxable in roughly half the states when the item is taxable — a rule that changes from year to year.</dd>
+          <dt>Gift card</dt>
+          <dd>Not taxable when bought; tax is charged when it is spent, on the merchandise.</dd>
+        </dl>
+        <p>The state dropdown uses each state's statutory rate. County, city and special-district rates sit on top and are why the rate on your receipt is often higher — enter the difference in <em>Local add-on</em>, or pick <em>Custom rate</em> and type the exact figure from a previous receipt.</p>
+
+        <details style="border:1px solid var(--line);border-radius:10px;padding:0;margin:18px 0;background:#fff">
+          <summary style="cursor:pointer;padding:14px 16px;font-weight:650;color:var(--ink)">State sales tax rates (state level only)</summary>
+          <div style="padding:0 16px 16px">
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>State</th><th class="num">State rate</th><th>State</th><th class="num">State rate</th></tr></thead>
+                <tbody>
+                  <tr><td>Alabama (AL)</td><td class="num">4%</td><td>Alaska (AK)</td><td class="num">0%</td></tr>
+                  <tr><td>Arizona (AZ)</td><td class="num">5.6%</td><td>Arkansas (AR)</td><td class="num">6.5%</td></tr>
+                  <tr><td>California (CA)</td><td class="num">7.25%</td><td>Colorado (CO)</td><td class="num">2.9%</td></tr>
+                  <tr><td>Connecticut (CT)</td><td class="num">6.35%</td><td>Delaware (DE)</td><td class="num">0%</td></tr>
+                  <tr><td>District of Columbia (DC)</td><td class="num">6%</td><td>Florida (FL)</td><td class="num">6%</td></tr>
+                  <tr><td>Georgia (GA)</td><td class="num">4%</td><td>Hawaii (HI)</td><td class="num">4%</td></tr>
+                  <tr><td>Idaho (ID)</td><td class="num">6%</td><td>Illinois (IL)</td><td class="num">6.25%</td></tr>
+                  <tr><td>Indiana (IN)</td><td class="num">7%</td><td>Iowa (IA)</td><td class="num">6%</td></tr>
+                  <tr><td>Kansas (KS)</td><td class="num">6.5%</td><td>Kentucky (KY)</td><td class="num">6%</td></tr>
+                  <tr><td>Louisiana (LA)</td><td class="num">4.45%</td><td>Maine (ME)</td><td class="num">5.5%</td></tr>
+                  <tr><td>Maryland (MD)</td><td class="num">6%</td><td>Massachusetts (MA)</td><td class="num">6.25%</td></tr>
+                  <tr><td>Michigan (MI)</td><td class="num">6%</td><td>Minnesota (MN)</td><td class="num">6.875%</td></tr>
+                  <tr><td>Mississippi (MS)</td><td class="num">7%</td><td>Missouri (MO)</td><td class="num">4.225%</td></tr>
+                  <tr><td>Montana (MT)</td><td class="num">0%</td><td>Nebraska (NE)</td><td class="num">5.5%</td></tr>
+                  <tr><td>Nevada (NV)</td><td class="num">6.85%</td><td>New Hampshire (NH)</td><td class="num">0%</td></tr>
+                  <tr><td>New Jersey (NJ)</td><td class="num">6.625%</td><td>New Mexico (NM)</td><td class="num">4.875%</td></tr>
+                  <tr><td>New York (NY)</td><td class="num">4%</td><td>North Carolina (NC)</td><td class="num">4.75%</td></tr>
+                  <tr><td>North Dakota (ND)</td><td class="num">5%</td><td>Ohio (OH)</td><td class="num">5.75%</td></tr>
+                  <tr><td>Oklahoma (OK)</td><td class="num">4.5%</td><td>Oregon (OR)</td><td class="num">0%</td></tr>
+                  <tr><td>Pennsylvania (PA)</td><td class="num">6%</td><td>Rhode Island (RI)</td><td class="num">7%</td></tr>
+                  <tr><td>South Carolina (SC)</td><td class="num">6%</td><td>South Dakota (SD)</td><td class="num">4.2%</td></tr>
+                  <tr><td>Tennessee (TN)</td><td class="num">7%</td><td>Texas (TX)</td><td class="num">6.25%</td></tr>
+                  <tr><td>Utah (UT)</td><td class="num">4.85%</td><td>Vermont (VT)</td><td class="num">6%</td></tr>
+                  <tr><td>Virginia (VA)</td><td class="num">4.3%</td><td>Washington (WA)</td><td class="num">6.5%</td></tr>
+                  <tr><td>West Virginia (WV)</td><td class="num">6%</td><td>Wisconsin (WI)</td><td class="num">5%</td></tr>
+                  <tr><td>Wyoming (WY)</td><td class="num">4%</td><td></td><td class="num"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small" style="margin:10px 0 0">State-level statutory rates. Local rates are additional. Alaska, Delaware, Montana, New Hampshire and Oregon have no statewide sales tax.</p>
+          </div>
+        </details>
+
+        <h2>Questions people ask</h2>
+        <details class="faq" open>
+          <summary>Does 20% off plus an extra 20% off mean 40% off?</summary>
+          <div class="faq-body"><p>No — it is 36%. You pay 80% of 80%, which is 64% of the original price.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Is sales tax calculated before or after the discount?</summary>
+          <div class="faq-body"><p>After. The discount lowers the taxable amount too, which is why the tax line in this calculator shrinks when you add a coupon.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Why is my total a few cents off from the store's?</summary>
+          <div class="faq-body"><p>Usually rounding: stores round each line or the tax to the cent. Occasionally it is the coupon order or the tax-on-shipping rule — both are adjustable above.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Which states have no sales tax?</summary>
+          <div class="faq-body"><p>Alaska, Delaware, Montana, New Hampshire and Oregon have no statewide sales tax. Some localities in Alaska and Montana still charge their own.</p></div>
+        </details>
+
+        <p class="updated">Last reviewed <time datetime="2026-12-17">17 December 2026</time>. Tax rules change — check your state's revenue department before relying on a figure for a large purchase.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="partner">
+      <div>
+        <h3>Get part of it back afterwards</h3>
+        <p>Cashback portals return a percentage of the order value — effectively another discount, paid a few weeks later. They stack with store sales and coupons.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-ghost" href="#" data-affiliate="rakuten" rel="sponsored nofollow">Rakuten</a>
+        <a class="btn btn-ghost" href="#" data-affiliate="topcashback" rel="sponsored nofollow">TopCashback</a>
+      </div>
+      <p class="disclosure">Partner links: we may earn a commission when you shop through them, at no extra cost to you. Cashback rates are set by each portal and can change.</p>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html" aria-label="CartMath home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+              <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+              <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+            </svg>
+          </span>
+          <span>Cart<b>Math</b></span>
+        </a>
+        <p>Free shopping calculators for sizes, stacked discounts and unit pricing. Everything runs in your browser — nothing you type is sent to a server.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="size-converter.html">Size converter</a></li>
+          <li><a href="discount-calculator.html">Discount &amp; sales tax</a></li>
+          <li><a href="unit-price.html">Unit price comparator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CartMath.</span>
+      <span>Some outbound links are partner links — <a href="privacy.html#affiliate">affiliate disclosure</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/discount-calculator.js"></script>
+</body>
+</html>

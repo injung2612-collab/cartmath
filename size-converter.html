@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US / UK / EU / KR Size Converter — Shoes &amp; Clothing | CartMath</title>
+<meta name="description" content="Convert men's, women's and kids' shoe and clothing sizes between US, UK, EU and Korean sizing, with foot length in cm and inches. Free chart, no sign-up.">
+<link rel="canonical" href="https://injung2612-collab.github.io/cartmath/size-converter.html">
+<meta name="theme-color" content="#0d6b5b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CartMath">
+<meta property="og:title" content="US / UK / EU / KR Size Converter — Shoes &amp; Clothing">
+<meta property="og:description" content="Type one size, get US, UK, EU and Korean equivalents plus foot length in cm. Men's, women's and kids' shoes and clothing.">
+<meta property="og:url" content="https://injung2612-collab.github.io/cartmath/size-converter.html">
+<meta property="og:image" content="https://injung2612-collab.github.io/cartmath/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Size Converter",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "url": "https://injung2612-collab.github.io/cartmath/size-converter.html",
+  "description": "Converts US, UK, EU and Korean shoe and clothing sizes for men, women and kids, with foot length in cm and inches.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a US men's size 9 in EU and Korean sizes?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A US men's 9 is about a UK 8, EU 42.5 and Korean 270 (mm). The Korean number is the foot length in millimetres, so 270 mm equals 27 cm, or about 10.6 inches." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my EU size change between brands?",
+      "acceptedAnswer": { "@type": "Answer", "text": "EU sizing is based on the length of the last used to build the shoe, not on your foot, and each brand rounds differently. Two brands can both label a shoe 42 and differ by half a size." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a US women's size the same as a US men's size?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. A US women's size is roughly 1.5 sizes larger than the men's size for the same foot: a women's 8.5 is close to a men's 7." }
+    },
+    {
+      "@type": "Question",
+      "name": "What do 1Y and 4Y mean in kids' shoes?",
+      "acceptedAnswer": { "@type": "Answer", "text": "They are US youth sizes sold after the C sizes end at 13C. 1Y continues the same scale; most children move into adult sizes around 7Y." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="CartMath home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+          <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+          <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+        </svg>
+      </span>
+      <span>Cart<b>Math</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="size-converter.html" aria-current="page">Size Converter</a>
+      <a href="discount-calculator.html">Discount &amp; Tax</a>
+      <a href="unit-price.html">Unit Price</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap" style="padding-top:34px">
+    <span class="tag">Size converter</span>
+    <h1>US / UK / EU / KR size converter</h1>
+    <p class="lede" style="max-width:64ch">Type the size on the label of something that already fits, and see the equivalent in the other three systems — for men's, women's and kids' shoes and clothing.</p>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="tool-layout">
+
+      <!-- ============ input ============ -->
+      <form class="panel" id="conv" novalidate>
+        <h2>Your size</h2>
+        <p class="panel-sub">Change any option and the result updates as you type.</p>
+
+        <div class="field">
+          <span class="label" id="lbl-kind">What are you buying?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-kind">
+            <label><input type="radio" name="kind" value="shoes" checked><span>Shoes</span></label>
+            <label><input type="radio" name="kind" value="apparel"><span>Clothing</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" id="lbl-gender">Fit</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-gender">
+            <label><input type="radio" name="gender" value="men" checked><span>Men's</span></label>
+            <label><input type="radio" name="gender" value="women"><span>Women's</span></label>
+            <label><input type="radio" name="gender" value="kids"><span>Kids'</span></label>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="system">Size system on the label</label>
+            <select id="system" name="system">
+              <option value="US">US</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sizeValue">Size</label>
+            <input type="text" id="sizeValue" name="size" inputmode="decimal" autocomplete="off" list="sizeOptions" placeholder="9">
+            <datalist id="sizeOptions"></datalist>
+            <span class="hint">Type a size (9, 42, M) or pick from the list.</span>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-bottom:0">
+          <p class="small" style="margin:0">Shipping from Korea? Korean shoe sizes are the foot length in millimetres — <strong>270</strong> means a 27&nbsp;cm foot. Choose “Foot length (cm)” to start from a measurement instead.</p>
+        </div>
+      </form>
+
+      <!-- ============ result ============ -->
+      <div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <span class="k" id="resLabel">Men's shoes · US size</span>
+            <div class="v" id="resValue">9</div>
+          </div>
+          <div class="result-body">
+            <div class="size-out" id="sizeOut"></div>
+            <p class="footline" id="footline"></p>
+            <p class="small" id="convNote" style="margin:10px 0 0"></p>
+          </div>
+        </div>
+
+        <div class="panel mt2">
+          <h2>Centimetres ↔ inches</h2>
+          <p class="panel-sub">For foot length, insole length or any measurement on a product page.</p>
+          <div class="grid-2">
+            <div class="field" style="margin:0">
+              <label for="lenVal">Measurement</label>
+              <input type="text" id="lenVal" inputmode="decimal" value="27" autocomplete="off">
+            </div>
+            <div class="field" style="margin:0">
+              <label for="lenUnit">Unit</label>
+              <select id="lenUnit">
+                <option value="cm">centimetres (cm)</option>
+                <option value="in">inches (in)</option>
+              </select>
+            </div>
+          </div>
+          <p class="mt1" style="margin-bottom:0"><strong id="lenOut">—</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADSENSE: paste a responsive AdSense unit inside .ad-box -->
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-box leaderboard">Ad space · 728×90 leaderboard (320×100 on mobile)</div>
+    </aside>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="panel">
+        <h2 id="chartCaption">Men's shoes — full chart</h2>
+        <div class="table-wrap" id="chartArea"></div>
+        <p class="small" style="margin:12px 0 0">Chart switches with the options above. Values are cross-brand averages; a single brand can sit half a size either way.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Measure your foot once, and stop guessing</h2>
+        <p>Size numbers are a label, not a measurement. If you know your foot length in centimetres you can place yourself on any brand's chart, including the Korean one, in a few seconds.</p>
+        <ol class="steps">
+          <li><strong>Evening, standing, with the socks you'll wear.</strong> Feet swell during the day, so a morning measurement can run a half size small.</li>
+          <li><strong>Stand on a sheet of paper, heel against a wall.</strong> Mark the tip of your longest toe. Measure heel to mark in centimetres.</li>
+          <li><strong>Add 0.5–1 cm of room.</strong> Shoes are built with toe clearance; a 26.5 cm foot normally wears a 270 mm (KR) shoe. For running or hiking, add the upper end.</li>
+        </ol>
+
+        <h3>What the four systems actually measure</h3>
+        <dl class="definition">
+          <dt>US</dt>
+          <dd>A barleycorn scale: one size is one third of an inch. Men's and women's scales are offset by about 1.5 sizes, and kids' sizes restart at 1Y after 13C.</dd>
+          <dt>UK</dt>
+          <dd>The same barleycorn logic, offset half a size from US in shoes. UK clothing sizes are typically two sizes smaller than US for women.</dd>
+          <dt>EU</dt>
+          <dd>Based on the length of the last in centimetres (the Paris point system), which is why it comes in half steps such as 42.5 and does not map neatly onto US numbers.</dd>
+          <dt>KR</dt>
+          <dd>Simply the foot length in millimetres, in 5 mm steps: 250, 255, 260. Clothing uses 44/55/66/77/88 (women) and 85/90/95/100/105 (men), where the number roughly doubles as a chest or bust measurement.</dd>
+        </dl>
+
+        <div class="callout warn">
+          <p><strong>Final sale warning.</strong> If an item can't be returned, don't trust any generic chart — including this one. Check the brand's own size table on the product page and, if possible, the measured garment dimensions (chest width, inseam, footbed length).</p>
+        </div>
+
+        <h3 id="accuracy">How this chart was built — and where it stops</h3>
+        <p>The tables cross-reference published size charts from large US, UK and EU retailers against Korean 5 mm shoe sizing, which is the most consistent of the four because it is a real measurement rather than a scale. Where brands disagree we take the middle value.</p>
+        <p>That average is the point and the limitation. It will place you correctly between systems; it cannot decide between a 42 and a 42.5 in a specific shoe. Sneakers from running brands tend to run narrow and sometimes small, boots tend to run large, and children's sizes vary most of all. Use the chart to narrow the field, then read the product page.</p>
+
+        <h2>Questions people ask before ordering</h2>
+        <details class="faq" open>
+          <summary>What is a US men's 9 in EU and Korean sizes?</summary>
+          <div class="faq-body"><p>About a UK 8, EU 42.5 and KR 270 — a 27 cm foot. Enter it above and the chart row highlights.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Why does my EU size change between brands?</summary>
+          <div class="faq-body"><p>EU sizing describes the last the shoe was built on, not your foot, and brands round to different steps. Two different 42s can be half a size apart.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Is a US women's size the same as a US men's size?</summary>
+          <div class="faq-body"><p>No — a women's size is about 1.5 larger. A women's 8.5 is close to a men's 7, which is why unisex sneakers are usually listed in men's sizing.</p></div>
+        </details>
+        <details class="faq">
+          <summary>What do 1Y and 4Y mean in kids' shoes?</summary>
+          <div class="faq-body"><p>Youth sizes. The C scale ends at 13C and continues as 1Y, 2Y and so on; most kids are in adult sizing by about 7Y.</p></div>
+        </details>
+        <details class="faq">
+          <summary>My measurement falls between two sizes. Which one?</summary>
+          <div class="faq-body"><p>For closed shoes, take the larger one, especially for running and hiking. For sandals and slip-ons, take the smaller. Width matters as much as length: if the shoe comes in wide fits and you normally need one, size up in width before sizing up in length.</p></div>
+        </details>
+
+        <p class="updated">Last reviewed <time datetime="2026-12-17">17 December 2026</time>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="partner">
+      <div>
+        <h3>Buying from a US store while abroad?</h3>
+        <p>Cashback portals cover most large US retailers. Route the order through one and you get a percentage back on a purchase you were making anyway.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-ghost" href="#" data-affiliate="rakuten" rel="sponsored nofollow">Rakuten</a>
+        <a class="btn btn-ghost" href="#" data-affiliate="topcashback" rel="sponsored nofollow">TopCashback</a>
+      </div>
+      <p class="disclosure">Partner links: we may earn a commission when you shop through them, at no extra cost to you.</p>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html" aria-label="CartMath home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+              <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+              <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+            </svg>
+          </span>
+          <span>Cart<b>Math</b></span>
+        </a>
+        <p>Free shopping calculators for sizes, stacked discounts and unit pricing. Everything runs in your browser — nothing you type is sent to a server.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="size-converter.html">Size converter</a></li>
+          <li><a href="discount-calculator.html">Discount &amp; sales tax</a></li>
+          <li><a href="unit-price.html">Unit price comparator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CartMath.</span>
+      <span>Some outbound links are partner links — <a href="privacy.html#affiliate">affiliate disclosure</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/size-data.js"></script>
+<script src="assets/js/size-converter.js"></script>
+</body>
+</html>
