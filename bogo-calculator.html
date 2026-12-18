@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOGO &amp; Multi-Buy Discount Calculator — Real Savings per Item | CartMath</title>
+<meta name="description" content="What is buy 1 get 1 free, BOGO 50% off, buy 2 get 1 free or 3 for $30 really worth? Turn any BOGO or multi-buy offer into a real discount and price per item.">
+<link rel="canonical" href="https://injung2612-collab.github.io/cartmath/bogo-calculator.html">
+<meta name="theme-color" content="#0d6b5b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CartMath">
+<meta property="og:title" content="BOGO &amp; Multi-Buy Discount Calculator">
+<meta property="og:description" content="Is “buy 1 get 1 50% off” 50% off? No — 25%. Enter any BOGO, buy X get Y free or bundle price and see the real discount and price per item.">
+<meta property="og:url" content="https://injung2612-collab.github.io/cartmath/bogo-calculator.html">
+<meta property="og:image" content="https://injung2612-collab.github.io/cartmath/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BOGO and Multi-Buy Real Discount Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "url": "https://injung2612-collab.github.io/cartmath/bogo-calculator.html",
+  "description": "Converts buy one get one free, BOGO 50% off, buy X get Y free and multi-buy bundle prices into a real discount percentage and a price per item, and compares them with flat discounts.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is buy one get one free really 50% off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only per item, and only if you buy two items at the same price: you pay for one of the two, so each item is 50% off. If you only wanted one item, the offer saves you nothing unless you can use the second."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is buy 1 get 1 50% off equivalent to?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "25% off if the two items are the same price. You pay full price for one and half price for the second, which is 1.5 prices for 2 items, or 75% of the regular total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is buy 2 get 1 free the same as 50% off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You pay for 2 of the 3 items, so the real discount is 33.3% off each item."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert a multi-buy price like 3 for $30 into a discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the bundle price by the number of items to get the price per item ($10), then compare it with the regular price. At $12.99 each, 3 for $30 is 23% off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do BOGO offers work when the two items have different prices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most US retailers apply the free or half-price discount to the cheaper item in each pair. On a $50 item paired with a $20 item, buy one get one free means paying $50 for $70 of goods, which is 28.6% off, not 50%."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2286913630720252" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="CartMath home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+          <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+          <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+        </svg>
+      </span>
+      <span>Cart<b>Math</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="size-converter.html">Size Converter</a>
+      <a href="discount-calculator.html">Discount &amp; Tax</a>
+      <a href="bogo-calculator.html" aria-current="page">BOGO Deals</a>
+      <a href="import-duty.html">Import Duty</a>
+      <a href="unit-price.html">Unit Price</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap" style="padding-top:34px">
+    <span class="tag">BOGO &amp; multi-buy</span>
+    <h1>BOGO &amp; multi-buy discount calculator</h1>
+    <p class="lede" style="max-width:64ch">“Buy 1, get 1 50% off” is not 50% off, and “buy 2, get 1 free” is not half price. Enter the offer and the price of one item to see what you really pay per item — and how the deal compares with a plain percentage discount.</p>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="tool-layout">
+
+      <!-- ============ inputs ============ -->
+      <form class="panel" id="bogo" novalidate>
+        <h2>The offer</h2>
+        <p class="panel-sub">Defaults use a $30 item on “buy 1, get 1 free” — change anything.</p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="price">Regular price of one item</label>
+            <input type="text" id="price" inputmode="decimal" value="30" autocomplete="off">
+            <span class="hint">The shelf or sticker price before the offer</span>
+          </div>
+          <div class="field">
+            <label for="qty">Items you take home</label>
+            <input type="text" id="qty" inputmode="numeric" value="2" autocomplete="off">
+            <span class="hint">Total units in the cart</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" id="lbl-offer">Promotion</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-offer">
+            <label><input type="radio" name="offer" value="bogoFree" checked><span>Buy 1 get 1 free</span></label>
+            <label><input type="radio" name="offer" value="bogoPct"><span>Buy 1 get 1 % off</span></label>
+            <label><input type="radio" name="offer" value="buyXGetY"><span>Buy X get Y free</span></label>
+            <label><input type="radio" name="offer" value="bundle"><span>X for $Y</span></label>
+          </div>
+        </div>
+
+        <div class="field hidden" id="fSecond">
+          <label for="secondOff">Discount on the second item (%)</label>
+          <input type="text" id="secondOff" inputmode="decimal" value="50" autocomplete="off">
+          <span class="hint">“Buy 1, get 1 50% off” → enter 50. “Buy 1, get 1 60% off” → 60.</span>
+        </div>
+
+        <div class="grid-2 hidden" id="fBuy">
+          <div class="field">
+            <label for="buyX">Buy how many?</label>
+            <input type="text" id="buyX" inputmode="numeric" value="2" autocomplete="off">
+            <span class="hint">Paid items (X)</span>
+          </div>
+          <div class="field">
+            <label for="getY">Get how many free?</label>
+            <input type="text" id="getY" inputmode="numeric" value="1" autocomplete="off">
+            <span class="hint">Free items (Y)</span>
+          </div>
+        </div>
+
+        <div class="grid-2 hidden" id="fBundle">
+          <div class="field">
+            <label for="bundleQty">Items in the bundle</label>
+            <input type="text" id="bundleQty" inputmode="numeric" value="3" autocomplete="off">
+            <span class="hint">e.g. the 3 in “3 for $30”</span>
+          </div>
+          <div class="field">
+            <label for="bundlePrice">Bundle price ($)</label>
+            <input type="text" id="bundlePrice" inputmode="decimal" value="50" autocomplete="off">
+            <span class="hint">What the bundle costs in total</span>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-bottom:0">
+          <p class="small" style="margin:0"><strong>All items the same price?</strong> This calculator assumes they are. When prices differ, most US stores apply the free or half-price discount to the cheaper item in each group — enter the cheaper price to see the saving you are guaranteed.</p>
+        </div>
+      </form>
+
+      <!-- ============ result ============ -->
+      <div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <span class="k">Effective price per item</span>
+            <div class="v" id="outPerItem">—</div>
+          </div>
+          <div class="result-body">
+            <div class="stack-sm" style="margin-bottom:14px">
+              <span class="savings-badge" id="outSaved">—</span>
+              <span class="small" id="outOffer">—</span>
+            </div>
+            <dl class="kv" id="breakdown"></dl>
+            <p class="small" id="outNote" style="margin:12px 0 0"></p>
+          </div>
+        </div>
+
+        <div class="panel mt2">
+          <h2>How this offer compares</h2>
+          <p class="panel-sub" id="cmpSub">Same item, same regular price — real discount per item.</p>
+          <div class="table-wrap table-compact" id="cmpTable"></div>
+          <p class="small" id="cmpNote" style="margin:12px 0 0"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADSENSE: paste a responsive AdSense unit inside .ad-box -->
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-box leaderboard">Ad space · 728×90 leaderboard (320×100 on mobile)</div>
+    </aside>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="prose">
+        <h2>What each BOGO offer is really worth</h2>
+        <p>Retailers advertise the discount in whichever format sounds largest. “Buy 1, get 1 free” sounds like a full price back, “buy 2, get 1 free” sounds like half off — but the number that decides whether you are getting a deal is the real discount per item: the regular total for everything you take home, minus what you actually pay.</p>
+
+        <div class="table-wrap">
+          <table class="data">
+            <caption>Common offers converted to a real discount (on a $30 item)</caption>
+            <thead><tr><th>Offer</th><th>What you actually pay</th><th class="num">Real discount</th><th class="num">Price per item</th></tr></thead>
+            <tbody>
+              <tr><td>Buy 1, get 1 free (BOGO)</td><td>1 of every 2 items</td><td class="num">50.0%</td><td class="num">$15.00</td></tr>
+              <tr><td>Buy 1, get 1 50% off</td><td>1.5 of every 2 items</td><td class="num">25.0%</td><td class="num">$22.50</td></tr>
+              <tr><td>Buy 1, get 1 40% off</td><td>1.6 of every 2 items</td><td class="num">20.0%</td><td class="num">$24.00</td></tr>
+              <tr><td>Buy 2, get 1 free</td><td>2 of every 3 items</td><td class="num">33.3%</td><td class="num">$20.00</td></tr>
+              <tr><td>Buy 2, get 1 50% off</td><td>2.5 of every 3 items</td><td class="num">16.7%</td><td class="num">$25.00</td></tr>
+              <tr><td>Buy 3, get 1 free</td><td>3 of every 4 items</td><td class="num">25.0%</td><td class="num">$22.50</td></tr>
+              <tr><td>Buy 3, get 2 free</td><td>3 of every 5 items</td><td class="num">40.0%</td><td class="num">$18.00</td></tr>
+              <tr><td>Buy 4, get 1 free</td><td>4 of every 5 items</td><td class="num">20.0%</td><td class="num">$24.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>The BOGO 50% trap</h3>
+        <p>“Buy 1, get 1 50% off” is the most common grocery and apparel promotion in the US, and it is the one most often misread as half off everything. It is 25% off if you buy two items at the same price: you pay full price for the first and half price for the second, which is 1.5 prices for two items. That is the same as taking 25% off every item — worse than a straight 30% off sale, and exactly the same as a 25% off coupon.</p>
+        <p>It only beats a flat discount if the flat discount is lower than 25%. And unlike a flat discount, it only pays off in pairs: buy one shirt at 25% off and you save 25% of one shirt; take part in “buy 1 get 1 50% off” and buy a single shirt and you save nothing.</p>
+
+        <h3>When the bundle loses to the single price</h3>
+        <p>A multi-buy is not automatically cheaper. Three cases where the calculator flips the answer:</p>
+        <ul>
+          <li><strong>“3 for $30” against a lower shelf price.</strong> If the item is $12.99 each, three cost $38.97 at regular price, so 3 for $30 is 23% off ($10 each). A 25% off everything sale would cost $29.23 for three — a few cents cheaper than the bundle.</li>
+          <li><strong>Leftover items.</strong> With “buy 2 get 1 free”, four items means one full-priced item outside the deal. Buying six gets you two full groups; buying four gets you one group plus a full-price item, so the real discount drops from 33.3% to 25%.</li>
+          <li><strong>Mixing prices.</strong> Most stores discount the cheaper item in each group. Pair a $50 item with a $20 item on “buy 1 get 1 free” and you pay $50 for $70 of goods — 28.6% off, not 50%. Enter the cheaper item's price to see the saving you are guaranteed, or compare the pair total yourself.</li>
+        </ul>
+
+        <h3>Bundle vs single: which is better?</h3>
+        <p>Compare offers the way a shelf tag cannot: on price per item. A single item at $29.99 is $29.99 each. “Buy 2, get 1 free” brings it to $19.99 each but requires you to buy three. “Buy 1, get 1 50% off” is $22.49 each if you buy two. If you need one, the single item wins on total spend; if you will use all three, the per-item price is what matters. The table above the guide ranks the common offers on the price you entered so you can see the ranking at a glance.</p>
+
+        <h2>Questions people ask</h2>
+        <details class="faq" open>
+          <summary>Is buy one get one free really 50% off?</summary>
+          <div class="faq-body"><p>Per item, yes — if you buy two items at the same price. You pay for one of the two, so each works out to 50% off. If you only wanted one item, the offer saves you nothing unless you can actually use the second.</p></div>
+        </details>
+        <details class="faq">
+          <summary>What is buy 1 get 1 50% off equivalent to?</summary>
+          <div class="faq-body"><p>25% off when the items are the same price: full price for one plus half price for the second is 1.5 prices for two items, or 75% of the regular total.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Is buy 2 get 1 free the same as 50% off?</summary>
+          <div class="faq-body"><p>No. You pay for two of the three items, so the discount is one third — 33.3% — off each item, not half.</p></div>
+        </details>
+        <details class="faq">
+          <summary>How do I convert “3 for $30” into a discount?</summary>
+          <div class="faq-body"><p>Divide the bundle price by the number of items: $30 ÷ 3 = $10 each. Compare $10 with the regular price. At $12.99 each, 3 for $30 is 23% off.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Do BOGO offers work when the two items have different prices?</summary>
+          <div class="faq-body"><p>Most US retailers apply the free or half-price discount to the cheaper item in each pair. On a $50 item paired with a $20 item, “buy 1 get 1 free” means paying $50 for $70 of goods — 28.6% off, not 50%.</p></div>
+        </details>
+
+        <p class="updated">Last reviewed <time datetime="2026-12-18">18 December 2026</time>. Offer wording and exclusions vary by retailer — check the promotion's terms, especially which item in a pair receives the discount.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="partner">
+      <div>
+        <h3>Claiming the deal online?</h3>
+        <p>Start from a cashback portal and the order can earn a percentage back on top of the offer — another discount, paid later.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-ghost" href="#" data-affiliate="rakuten" rel="sponsored nofollow">Rakuten</a>
+        <a class="btn btn-ghost" href="#" data-affiliate="topcashback" rel="sponsored nofollow">TopCashback</a>
+      </div>
+      <p class="disclosure"><strong>Affiliate disclosure:</strong> CartMath takes part in Rakuten's affiliate program and TopCashback's Refer-a-Friend program. We may earn a commission or referral reward when you click one of these partner links and shop, sign up or refer a friend — at no extra cost to you. Rewards, rates and eligibility are set by each portal, can change at any time, and are paid only when that portal's conditions are met. <a href="terms.html#affiliate">Full affiliate disclosure</a>.</p>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html" aria-label="CartMath home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+              <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+              <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+            </svg>
+          </span>
+          <span>Cart<b>Math</b></span>
+        </a>
+        <p>Free shopping calculators for sizes, stacked discounts, BOGO deals, import duty and unit pricing. Everything runs in your browser — nothing you type is sent to a server.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="size-converter.html">Size converter</a></li>
+          <li><a href="discount-calculator.html">Discount &amp; sales tax</a></li>
+          <li><a href="bogo-calculator.html">BOGO &amp; multi-buy discount</a></li>
+          <li><a href="import-duty.html">Import duty &amp; shipping weight</a></li>
+          <li><a href="unit-price.html">Unit price comparator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CartMath.</span>
+      <span>Some outbound links are partner links — <a href="terms.html#affiliate">affiliate disclosure</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/bogo-calculator.js"></script>
+</body>
+</html>

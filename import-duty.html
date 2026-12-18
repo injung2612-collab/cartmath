@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Import Duty &amp; Shipping Weight (DIM Weight) Calculator | CartMath</title>
+<meta name="description" content="Estimate US customs duty and landed cost on an imported parcel, plus the dimensional (billable) weight UPS, FedEx and USPS charge on. Free, nothing leaves your browser.">
+<link rel="canonical" href="https://injung2612-collab.github.io/cartmath/import-duty.html">
+<meta name="theme-color" content="#0d6b5b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CartMath">
+<meta property="og:title" content="US Import Duty &amp; Shipping Weight Estimator">
+<meta property="og:description" content="What will it really cost to import? Duty + landed cost in dollars, and the dimensional weight the carrier bills instead of the scale weight.">
+<meta property="og:url" content="https://injung2612-collab.github.io/cartmath/import-duty.html">
+<meta property="og:image" content="https://injung2612-collab.github.io/cartmath/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "US Import Duty and Shipping Weight Estimator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "url": "https://injung2612-collab.github.io/cartmath/import-duty.html",
+  "description": "Estimates US customs duty and landed cost for an imported parcel and calculates dimensional (billable) shipping weight for UPS, FedEx and USPS.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is US import duty calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Duty is the customs value of the goods multiplied by the duty rate for their HTS code, plus any additional tariff that applies to the country of origin. Separately stated international freight and insurance are generally not part of the US customs value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the $800 de minimis exemption still available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for most shipments. The United States suspended duty-free de minimis treatment for shipments valued at $800 or less for all countries, effective 29 August 2025. Limited exceptions remain, such as bona fide gifts and personal articles accompanying travelers. Check CBP's current guidance before shipping."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is dimensional weight and how is it calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dimensional weight measures the space a package takes: multiply length, width and height in inches (rounding each side up to the next whole inch) and divide by the carrier's divisor — 139 for UPS daily rates and FedEx, 166 for UPS retail rates, and USPS 139 only when the rounded volume exceeds 1,728 cubic inches. Carriers bill the greater of dimensional weight and actual weight, rounded up to the next pound."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the duty rate for my product?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look up the product's HTS code in the Harmonized Tariff Schedule at hts.usitc.gov and read the general duty rate, then add any product- or country-specific additional tariff currently in effect. A customs broker can confirm the classification for a commercial shipment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my package billed at a higher weight than it weighs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Light, bulky parcels are billed on dimensional weight because they take up space that could carry heavier freight. A 16 x 12 x 8 inch box that weighs 3 lb has a dimensional weight of 1,536 ÷ 139 = 11.05, rounded up to 12 lb, so the carrier bills 12 lb."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2286913630720252" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="CartMath home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+          <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+          <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+        </svg>
+      </span>
+      <span>Cart<b>Math</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="size-converter.html">Size Converter</a>
+      <a href="discount-calculator.html">Discount &amp; Tax</a>
+      <a href="bogo-calculator.html">BOGO Deals</a>
+      <a href="import-duty.html" aria-current="page">Import Duty</a>
+      <a href="unit-price.html">Unit Price</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap" style="padding-top:34px">
+    <span class="tag">Import duty &amp; shipping weight</span>
+    <h1>US import duty &amp; shipping weight estimator</h1>
+    <p class="lede" style="max-width:64ch">Two numbers decide what an imported parcel really costs: the duty US Customs charges on the goods, and the shipping weight the carrier bills — which is often the size of the box, not what it weighs. Estimate both here.</p>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="tool-layout">
+
+      <!-- ============ inputs ============ -->
+      <form class="panel" id="duty" novalidate>
+        <h2>Your shipment</h2>
+        <p class="panel-sub">Defaults: a $250 item, $35 shipping, 8% duty, in a 16 × 12 × 8 in box weighing 3 lb.</p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="itemPrice">Item price (USD)</label>
+            <input type="text" id="itemPrice" inputmode="decimal" value="250" autocomplete="off">
+            <span class="hint">What you paid for the goods</span>
+          </div>
+          <div class="field">
+            <label for="shipCost">Shipping &amp; insurance (USD)</label>
+            <input type="text" id="shipCost" inputmode="decimal" value="35" autocomplete="off">
+            <span class="hint">Added to the landed cost, not to duty</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="dutyRate">Base duty rate (%)</label>
+            <input type="text" id="dutyRate" inputmode="decimal" value="8" autocomplete="off">
+            <span class="hint">HTS duty rate for the product</span>
+          </div>
+          <div class="field">
+            <label for="extraRate">Extra tariff (%)</label>
+            <input type="text" id="extraRate" inputmode="decimal" value="0" autocomplete="off">
+            <span class="hint">Additional tariff for the country of origin, if any</span>
+          </div>
+        </div>
+
+        <div class="callout" style="margin:0 0 14px">
+          <p class="small" style="margin:0">Find the base rate from the product's HTS code at <a href="https://hts.usitc.gov" rel="nofollow noopener" target="_blank">hts.usitc.gov</a>. Extra tariffs (for example Section 301 or IEEPA tariffs) depend on the country of origin and current CBP notices — enter 0 if none applies. US duty is normally charged on the price of the goods; separately stated international freight and insurance are generally not part of the customs value.</p>
+        </div>
+
+        <label style="display:flex;gap:9px;align-items:flex-start;font-size:.9rem;margin:0 0 14px;cursor:pointer">
+          <input type="checkbox" id="includeMpf" style="width:18px;height:18px;min-height:0;margin-top:2px;flex:0 0 auto">
+          <span>Add the merchandise processing fee (formal entry) <span class="hint" style="display:inline">0.3464% of customs value, minimum $33.58, maximum $651.50 (FY2026)</span></span>
+        </label>
+
+        <hr class="rule" style="margin:18px 0">
+
+        <h2 style="font-size:1rem;margin-bottom:12px">Box &amp; carrier</h2>
+        <div class="grid-3">
+          <div class="field">
+            <label for="len">Length (in)</label>
+            <input type="text" id="len" inputmode="decimal" value="16" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="wid">Width (in)</label>
+            <input type="text" id="wid" inputmode="decimal" value="12" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="hgt">Height (in)</label>
+            <input type="text" id="hgt" inputmode="decimal" value="8" autocomplete="off">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="actualWeight">Actual weight (lb)</label>
+            <input type="text" id="actualWeight" inputmode="decimal" value="3" autocomplete="off">
+            <span class="hint">On the scale</span>
+          </div>
+          <div class="field">
+            <label for="carrier">Carrier rate guide</label>
+            <select id="carrier">
+              <option value="139" selected>UPS daily / FedEx — 139</option>
+              <option value="166">UPS retail counter — 166</option>
+              <option value="usps">USPS — 139, over 1,728 in³</option>
+            </select>
+            <span class="hint">DIM divisor · each side rounds up</span>
+          </div>
+        </div>
+      </form>
+
+      <!-- ============ results ============ -->
+      <div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <span class="k">Estimated landed cost</span>
+            <div class="v" id="outLanded">—</div>
+          </div>
+          <div class="result-body">
+            <div class="stack-sm" style="margin-bottom:14px">
+              <span class="savings-badge" id="outDutyBadge">—</span>
+              <span class="small" id="outDutyNote">—</span>
+            </div>
+            <dl class="kv" id="dutyBreakdown"></dl>
+            <p class="small" id="dutyNote" style="margin:12px 0 0"></p>
+          </div>
+        </div>
+
+        <div class="result mt2" aria-live="polite">
+          <div class="result-head">
+            <span class="k">Billable shipping weight</span>
+            <div class="v" id="outWeight">—</div>
+          </div>
+          <div class="result-body">
+            <dl class="kv" id="weightBreakdown"></dl>
+            <p class="small" id="weightNote" style="margin:12px 0 0"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADSENSE: paste a responsive AdSense unit inside .ad-box -->
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-box leaderboard">Ad space · 728×90 leaderboard (320×100 on mobile)</div>
+    </aside>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="prose">
+        <h2>How US import duty is calculated</h2>
+        <p>US Customs and Border Protection charges duty on the <strong>customs value</strong> of the goods — normally the price actually paid for them — multiplied by the duty rate that belongs to the product's HTS code. The rate is a property of the product, not of where you bought it: the same jacket has the same HTS code whether it ships from a store or from a friend.</p>
+        <div class="callout">
+          <p style="margin:0;font-size:1.02rem"><strong>Estimated duty = customs value × (base duty rate + extra tariff) ÷ 100</strong></p>
+        </div>
+        <p>International freight and insurance are different. For the US, separately stated freight and insurance to the United States are generally <em>not</em> part of the transaction value, so they are added to your landed cost but not to the duty base — unlike the EU and UK, where shipping is usually included. If the seller baked freight into the item price, the whole price is the customs value.</p>
+        <p>On top of the base duty, an extra tariff can apply by product or by country of origin — for example Section 301 tariffs on goods from China or the IEEPA tariffs introduced in 2025. Those rates change by notice, so enter the current total in <em>Extra tariff</em>.</p>
+
+        <h3>The $800 de minimis exemption is suspended</h3>
+        <p>For years, a personal parcel valued at $800 or less could enter the US duty-free under the “de minimis” rule (Section 321). That changed in 2025: duty-free de minimis treatment was ended for China and Hong Kong on 2 May 2025 and suspended for all countries on 29 August 2025. Shipments valued at $800 or less now generally need a formal or informal entry and pay applicable duties from the first dollar. A few narrow exceptions remain — bona fide gifts and personal articles accompanying travellers among them — and postal shipments have their own entry process. Check CBP's current guidance before you ship; this calculator assumes duty applies to the full item price.</p>
+
+        <h3>Fees the estimator does not include</h3>
+        <ul>
+          <li><strong>Merchandise Processing Fee (MPF)</strong> — 0.3464% of the customs value on a formal entry, with a minimum of $33.58 and a maximum of $651.50 for fiscal year 2026. Tick the box above to add it. Informal entries pay a small flat fee instead (about $2.69 when filed electronically).</li>
+          <li><strong>Harbor Maintenance Fee</strong> — 0.125% of value on ocean freight shipments.</li>
+          <li><strong>Carrier brokerage and handling</strong> — what UPS, FedEx, DHL or a broker charges to clear the parcel, set by the carrier.</li>
+          <li><strong>State use tax</strong> — some states ask residents to report use tax on out-of-state purchases on their tax return.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="data">
+            <caption>Worked example — $250 item, $35 shipping, 8% duty, no extra tariff</caption>
+            <thead><tr><th>Line</th><th class="num">Amount</th><th>How it is worked out</th></tr></thead>
+            <tbody>
+              <tr><td>Item price</td><td class="num">$250.00</td><td>Customs value</td></tr>
+              <tr><td>Shipping &amp; insurance</td><td class="num">$35.00</td><td>Not in the duty base (US)</td></tr>
+              <tr><td>Duty at 8%</td><td class="num">$20.00</td><td>8% × $250.00</td></tr>
+              <tr class="hit"><td>Landed cost</td><td class="num">$305.00</td><td>$250 + $35 + $20</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="weight">Dimensional weight: why a light box is billed at 12 lb</h2>
+        <p>A truck or a plane runs out of space before it runs out of weight, so carriers price the room a parcel takes as well as what it weighs. <strong>Dimensional weight</strong> (DIM weight) is that space converted into pounds:</p>
+        <div class="callout">
+          <p style="margin:0;font-size:1.02rem"><strong>DIM weight = (length × width × height in inches) ÷ divisor</strong>, with each side rounded up to the next whole inch and the result rounded up to the next pound.</p>
+        </div>
+        <p>The carrier then compares dimensional weight with the actual weight and bills the greater of the two — the <strong>billable weight</strong>. A 16 × 12 × 8 inch box is 1,536 cubic inches; divided by 139 that is 11.05 lb, rounded up to 12 lb. Ship a 3 lb pair of shoes in it and the carrier bills 12 lb.</p>
+
+        <div class="table-wrap">
+          <table class="data">
+            <caption>DIM divisors by carrier (2026 rate guides)</caption>
+            <thead><tr><th>Carrier / service</th><th class="num">Divisor</th><th>When it applies</th></tr></thead>
+            <tbody>
+              <tr><td>UPS daily rates, FedEx Express &amp; Ground</td><td class="num">139</td><td>Every package</td></tr>
+              <tr><td>UPS retail (The UPS Store / counter rates)</td><td class="num">166</td><td>Packages shipped at retail rates</td></tr>
+              <tr><td>USPS Priority Mail, Ground Advantage, Parcel Select</td><td class="num">139</td><td>Only when the rounded volume is over 1,728 in³ (1 cubic foot); 139 since 12 July 2026</td></tr>
+              <tr><td>DHL Express / international metric</td><td class="num">5,000 cm³/kg</td><td>International parcels (≈ 139 in³/lb)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Negotiated contracts can use a different divisor, and UPS, FedEx and USPS now round every fraction of an inch up (UPS and FedEx since August 2025, USPS since July 2026), which is why a box that measured 11.1 × 8.5 × 6.2 inches is billed as 12 × 9 × 7. Measure at the widest point of each side, including bulges.</p>
+        <p>Small parcels on USPS are the exception worth knowing: if the rounded box is 1,728 cubic inches (for example 12 × 12 × 12 in) or less, USPS does not apply dimensional weight and bills the actual weight. That same 12 × 12 × 12 box on UPS or FedEx is 13 lb at a divisor of 139.</p>
+
+        <h2>Questions people ask</h2>
+        <details class="faq" open>
+          <summary>How is US import duty calculated?</summary>
+          <div class="faq-body"><p>Customs value (normally the price paid for the goods) × the duty rate for the product's HTS code, plus any additional tariff for the country of origin. Separately stated international freight and insurance are generally not part of the US customs value.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Is the $800 de minimis exemption still available?</summary>
+          <div class="faq-body"><p>Not for most shipments. Duty-free de minimis treatment was ended for China and Hong Kong on 2 May 2025 and suspended for all countries on 29 August 2025. Limited exceptions remain, such as bona fide gifts and personal articles accompanying travellers. Check CBP's current guidance before shipping.</p></div>
+        </details>
+        <details class="faq">
+          <summary>What is dimensional weight and how is it calculated?</summary>
+          <div class="faq-body"><p>Multiply length × width × height in inches, rounding each side up to the next whole inch, and divide by the carrier's divisor: 139 for UPS daily rates and FedEx, 166 for UPS retail rates, and USPS 139 only when the rounded volume is over 1,728 in³. Round the result up to the next pound and compare it with the actual weight — the greater number is what the carrier bills.</p></div>
+        </details>
+        <details class="faq">
+          <summary>How do I find the duty rate for my product?</summary>
+          <div class="faq-body"><p>Look up the product's HTS code in the Harmonized Tariff Schedule at <a href="https://hts.usitc.gov" rel="nofollow noopener" target="_blank">hts.usitc.gov</a> and read its general duty rate, then add any product- or country-specific additional tariff currently in effect. For a commercial shipment, a licensed customs broker can confirm the classification.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Why is my package billed at a higher weight than it weighs?</summary>
+          <div class="faq-body"><p>Light, bulky parcels are billed on dimensional weight because they take up space that could carry heavier freight. A 16 × 12 × 8 inch box that weighs 3 lb has a dimensional weight of 1,536 ÷ 139 = 11.05, rounded up to 12 lb, so the carrier bills 12 lb.</p></div>
+        </details>
+
+        <p class="updated">Last reviewed <time datetime="2026-12-18">18 December 2026</time>. Duty rates, tariffs and carrier divisors change — confirm with <a href="https://www.cbp.gov" rel="nofollow noopener" target="_blank">CBP</a>, the <a href="https://hts.usitc.gov" rel="nofollow noopener" target="_blank">HTS</a> and your carrier before relying on a figure for a real shipment.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="partner">
+      <div>
+        <h3>Doing your regular shopping through a portal?</h3>
+        <p>Cashback portals pay back a percentage at thousands of US stores — a separate saving from any import-cost calculation.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-ghost" href="#" data-affiliate="rakuten" rel="sponsored nofollow">Rakuten</a>
+        <a class="btn btn-ghost" href="#" data-affiliate="topcashback" rel="sponsored nofollow">TopCashback</a>
+      </div>
+      <p class="disclosure"><strong>Affiliate disclosure:</strong> CartMath takes part in Rakuten's affiliate program and TopCashback's Refer-a-Friend program. We may earn a commission or referral reward when you click one of these partner links and shop, sign up or refer a friend — at no extra cost to you. Rewards, rates and eligibility are set by each portal, can change at any time, and are paid only when that portal's conditions are met. <a href="terms.html#affiliate">Full affiliate disclosure</a>.</p>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html" aria-label="CartMath home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+              <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+              <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+            </svg>
+          </span>
+          <span>Cart<b>Math</b></span>
+        </a>
+        <p>Free shopping calculators for sizes, stacked discounts, BOGO deals, import duty and unit pricing. Everything runs in your browser — nothing you type is sent to a server.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="size-converter.html">Size converter</a></li>
+          <li><a href="discount-calculator.html">Discount &amp; sales tax</a></li>
+          <li><a href="bogo-calculator.html">BOGO &amp; multi-buy discount</a></li>
+          <li><a href="import-duty.html">Import duty &amp; shipping weight</a></li>
+          <li><a href="unit-price.html">Unit price comparator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CartMath.</span>
+      <span>Some outbound links are partner links — <a href="terms.html#affiliate">affiliate disclosure</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/import-duty.js"></script>
+</body>
+</html>

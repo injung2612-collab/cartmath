@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CartMath — Free Size, Discount &amp; Unit Price Calculators</title>
-<meta name="description" content="Free browser-based shopping calculators: convert US, UK, EU and Korean shoe and clothing sizes, stack coupons with sales tax, and compare price per ounce.">
+<title>CartMath — Free Size, Discount, BOGO, Import Duty &amp; Unit Price Calculators</title>
+<meta name="description" content="Free browser-based shopping calculators: US, UK, EU and Korean size conversion, stacked discounts with sales tax, BOGO and multi-buy real discounts, US import duty and dimensional weight, and unit price comparison.">
 <link rel="canonical" href="https://injung2612-collab.github.io/cartmath/">
 <meta name="theme-color" content="#0d6b5b">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CartMath">
 <meta property="og:title" content="CartMath — shopping math, minus the guesswork">
-<meta property="og:description" content="Free size converter, stackable discount + sales tax calculator, and unit price comparator. No sign-up, nothing leaves your browser.">
+<meta property="og:description" content="Free size converter, stackable discount + sales tax calculator, BOGO deal checker, import duty + dimensional weight estimator, and unit price comparator. No sign-up, nothing leaves your browser.">
 <meta property="og:url" content="https://injung2612-collab.github.io/cartmath/">
 <meta property="og:image" content="https://injung2612-collab.github.io/cartmath/assets/img/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   "@type": "WebSite",
   "name": "CartMath",
   "url": "https://injung2612-collab.github.io/cartmath/",
-  "description": "Free browser-based shopping calculators for international size conversion, stacked discounts with US sales tax, and unit price comparison.",
+  "description": "Free browser-based shopping calculators for international size conversion, stacked discounts with US sales tax, BOGO and multi-buy deals, US import duty and dimensional weight, and unit price comparison.",
   "publisher": { "@type": "Organization", "name": "CartMath" }
 }
 </script>
@@ -47,6 +47,8 @@
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="size-converter.html">Size Converter</a>
       <a href="discount-calculator.html">Discount &amp; Tax</a>
+      <a href="bogo-calculator.html">BOGO Deals</a>
+      <a href="import-duty.html">Import Duty</a>
       <a href="unit-price.html">Unit Price</a>
       <a href="about.html">About</a>
     </nav>
@@ -59,7 +61,7 @@
     <div class="wrap">
       <span class="eyebrow">Free tools · No sign-up</span>
       <h1>Shopping math, minus the guesswork.</h1>
-      <p class="lede">Convert a US 9 to the EU and Korean equivalent, see what 20% off plus a 15% coupon really costs after sales tax, and find out whether the family pack is cheaper per ounce. Three calculators, free, and they run entirely on your device.</p>
+      <p class="lede">Convert a US 9 to the EU and Korean equivalent, see what 20% off plus a 15% coupon really costs after sales tax, work out what “buy 1 get 1 50% off” is worth per item, estimate US import duty and billable shipping weight, and find out whether the family pack is cheaper per ounce. Five calculators, free, and they run entirely on your device.</p>
       <ul class="hero-points">
         <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5l4.5 4.5L17 5"/></svg>Nothing you type is sent anywhere</li>
         <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5l4.5 4.5L17 5"/></svg>Works on phone, tablet and desktop</li>
@@ -86,7 +88,6 @@
           <p>Men's, women's and kids' shoes and clothing across US, UK, EU and Korean sizes — plus foot length in cm and inches.</p>
           <span class="go">Open the size converter →</span>
         </a>
-
         <a class="tool-card" href="discount-calculator.html">
           <span class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -97,7 +98,26 @@
           <p>Apply an extra coupon on top of a sale price, add the right state sales tax and shipping, and see your real final cost.</p>
           <span class="go">Open the discount calculator →</span>
         </a>
-
+        <a class="tool-card" href="bogo-calculator.html">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="9" width="8" height="11" rx="2"/><rect x="13" y="9" width="8" height="11" rx="2"/><path d="M12 4v5M9.5 6.5L12 4l2.5 2.5"/>
+            </svg>
+          </span>
+          <h3>BOGO &amp; Multi-Buy Real Discount</h3>
+          <p>What “buy 1 get 1 free”, “BOGO 50% off”, “buy 2 get 1 free” and “3 for $30” really work out to per item — and whether the bundle beats the single price.</p>
+          <span class="go">Open the BOGO calculator →</span>
+        </a>
+        <a class="tool-card" href="import-duty.html">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8l9-4 9 4v10l-9 4-9-4V8z"/><path d="M3 8l9 4 9-4M12 12v10"/>
+            </svg>
+          </span>
+          <h3>US Import Duty &amp; Shipping Weight</h3>
+          <p>Estimate US customs duty and landed cost on an imported parcel, and see the dimensional (billable) weight UPS, FedEx and USPS charge on.</p>
+          <span class="go">Open the import duty estimator →</span>
+        </a>
         <a class="tool-card" href="unit-price.html">
           <span class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -123,12 +143,14 @@
   <section class="section tight">
     <div class="wrap">
       <div class="prose">
-        <h2>Why these three?</h2>
-        <p>Most shopping mistakes are arithmetic mistakes with a deadline attached. A final-sale item that can't be returned because the EU size meant something different from what you expected. A "40% off plus extra 20% off" promotion that actually takes 52% — or, thanks to a rounding rule, less than you thought. A bulk pack that costs more per ounce than the small one on the next shelf.</p>
-        <p>These tools answer the three questions that come up before you press <em>Buy</em>:</p>
+        <h2>Why these five?</h2>
+        <p>Most shopping mistakes are arithmetic mistakes with a deadline attached. A final-sale item that can't be returned because the EU size meant something different from what you expected. A "40% off plus extra 20% off" promotion that actually takes 52% — or, thanks to a rounding rule, less than you thought. A “buy 2 get 1 free” sign that sounds like half off and is really a third off. A cross-border parcel whose shipping cost is set by the size of the box rather than its weight. A bulk pack that costs more per ounce than the small one on the next shelf.</p>
+        <p>These tools answer the questions that come up before you press <em>Buy</em>:</p>
         <ul class="checklist">
           <li><strong>What size am I here?</strong> Size systems are not conversions of each other — they are separate scales, and they drift between brands. The chart gives you the closest cross-region equivalent and the foot length behind it.</li>
           <li><strong>What will this actually cost?</strong> Discounts stack one after another, taxes attach to the reduced price, and shipping sometimes gets taxed too. The order changes the answer.</li>
+          <li><strong>Is the BOGO really a deal?</strong> “Buy 1 get 1 free” is 50% off only if you take two; “BOGO 50% off” is 25%; “buy 2 get 1 free” is 33.3%. The calculator turns any multi-buy offer into a per-item price.</li>
+          <li><strong>What will it cost to bring it in?</strong> US duty is charged on the goods from the first dollar now that the $800 de minimis exemption is suspended, and carriers bill the greater of actual and dimensional weight.</li>
           <li><strong>Which pack is the better deal?</strong> Unit price is the only number that compares fairly across pack sizes, and it is printed on the shelf tag in most US stores.</li>
         </ul>
         <h3>Built to be boring on purpose</h3>
@@ -147,7 +169,7 @@
         <a class="btn btn-ghost" href="#" data-affiliate="rakuten" rel="sponsored nofollow">Rakuten</a>
         <a class="btn btn-ghost" href="#" data-affiliate="topcashback" rel="sponsored nofollow">TopCashback</a>
       </div>
-      <p class="disclosure">Partner links: we may earn a commission when you shop through them, at no extra cost to you. Rates and eligibility are set by each portal.</p>
+      <p class="disclosure"><strong>Affiliate disclosure:</strong> CartMath takes part in Rakuten's affiliate program and TopCashback's Refer-a-Friend program. We may earn a commission or referral reward when you click one of these partner links and shop, sign up or refer a friend — at no extra cost to you. Rewards, rates and eligibility are set by each portal, can change at any time, and are paid only when that portal's conditions are met. <a href="terms.html#affiliate">Full affiliate disclosure</a>.</p>
     </section>
   </div>
 
@@ -170,6 +192,14 @@
         <summary>Is sales tax charged before or after a discount?</summary>
         <div class="faq-body"><p>After, in every US state that has a sales tax: tax applies to the price you actually pay. Store and manufacturer coupons are treated differently in a few states, which the <a href="discount-calculator.html#tax">discount calculator guide</a> explains.</p></div>
       </details>
+      <details class="faq">
+        <summary>Is “buy 2 get 1 free” the same as 50% off?</summary>
+        <div class="faq-body"><p>No — it is 33.3% off, because you pay for two of the three items. <a href="bogo-calculator.html">The BOGO calculator</a> converts any multi-buy offer into a real discount and a price per item.</p></div>
+      </details>
+      <details class="faq">
+        <summary>How do I estimate US import duty on a parcel?</summary>
+        <div class="faq-body"><p>Multiply the customs value of the goods by the duty rate for the product's HTS code, then add any extra tariff that applies to the country of origin. The <a href="import-duty.html">import duty and shipping weight estimator</a> totals it with your shipping cost and works out the billable weight the carrier will charge on.</p></div>
+      </details>
     </div>
   </section>
 
@@ -189,13 +219,15 @@
           </span>
           <span>Cart<b>Math</b></span>
         </a>
-        <p>Free shopping calculators for sizes, stacked discounts and unit pricing. Everything runs in your browser — nothing you type is sent to a server.</p>
+        <p>Free shopping calculators for sizes, stacked discounts, BOGO deals, import duty and unit pricing. Everything runs in your browser — nothing you type is sent to a server.</p>
       </div>
       <div>
         <h4>Tools</h4>
         <ul>
           <li><a href="size-converter.html">Size converter</a></li>
           <li><a href="discount-calculator.html">Discount &amp; sales tax</a></li>
+          <li><a href="bogo-calculator.html">BOGO &amp; multi-buy discount</a></li>
+          <li><a href="import-duty.html">Import duty &amp; shipping weight</a></li>
           <li><a href="unit-price.html">Unit price comparator</a></li>
         </ul>
       </div>
@@ -204,6 +236,7 @@
         <ul>
           <li><a href="about.html">About</a></li>
           <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="sitemap.xml">Sitemap</a></li>
         </ul>
@@ -211,7 +244,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> CartMath.</span>
-      <span>Some outbound links are partner links — <a href="privacy.html#affiliate">affiliate disclosure</a>.</span>
+      <span>Some outbound links are partner links — <a href="terms.html#affiliate">affiliate disclosure</a>.</span>
     </div>
   </div>
 </footer>
