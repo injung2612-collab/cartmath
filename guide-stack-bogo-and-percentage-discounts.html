@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Stack BOGO and Percentage Discounts (Order of Operations) | CartMath</title>
+<meta name="description" content="Which discount applies first when a BOGO deal meets a percent-off code, a dollar-off coupon and sales tax — with a real cart example and a worked order of operations.">
+<link rel="canonical" href="https://injung2612-collab.github.io/cartmath/guide-stack-bogo-and-percentage-discounts.html">
+<meta name="theme-color" content="#0d6b5b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CartMath">
+<meta property="og:title" content="How to stack a BOGO offer and a percentage discount">
+<meta property="og:description" content="Which discount applies first when a BOGO deal meets a percent-off code, a dollar-off coupon and sales tax — with a real cart example and a worked order of operations.">
+<meta property="og:url" content="https://injung2612-collab.github.io/cartmath/guide-stack-bogo-and-percentage-discounts.html">
+<meta property="og:image" content="https://injung2612-collab.github.io/cartmath/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to stack a BOGO offer and a percentage discount",
+  "description": "Which discount applies first when a BOGO deal meets a percent-off code, a dollar-off coupon and sales tax — with a real cart example and a worked order of operations.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://injung2612-collab.github.io/cartmath/guide-stack-bogo-and-percentage-discounts.html"
+  },
+  "url": "https://injung2612-collab.github.io/cartmath/guide-stack-bogo-and-percentage-discounts.html",
+  "author": {
+    "@type": "Organization",
+    "name": "CartMath",
+    "url": "https://injung2612-collab.github.io/cartmath/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CartMath",
+    "url": "https://injung2612-collab.github.io/cartmath/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "CartMath",
+    "url": "https://injung2612-collab.github.io/cartmath/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the order of a BOGO offer and a percent-off code change the total?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually not. A BOGO that takes a fixed fraction off the price (free, or 50% off the second item) is a percentage discount, and percentages multiply, so 50% off the second item followed by 20% off the pair gives the same total as 20% off first. Order does change the answer when a fixed-dollar coupon or a fixed-price bundle like “3 for $30” is involved."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a coupon apply before or after the BOGO discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On most US receipts the item-level promotion (the BOGO) is applied first to each group of items, and the cart-level coupon is then taken off the balance that is left. A coupon that requires a minimum spend is usually tested against the subtotal before the coupon, but store policies differ, so check the offer terms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is “buy 1 get 1 50% off” plus 20% off the same as 45% off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Buy 1 get 1 50% off is 25% off the pair (you pay 1.5 prices for two items). Stacking an extra 20% off the discounted price gives 25% + 20% of the remaining 75% = 40% off the regular price, not 45%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is sales tax charged before or after the stacked discounts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After. In US states with a sales tax, the tax base is the price you actually pay, so the BOGO, the coupon and any extra discount all lower the taxable amount. See the US sales tax guide for the exceptions, such as manufacturer coupons in some states."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many items should I add to get the full BOGO discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enough to make whole groups of the offer size. On “buy 2, get 1 free” three items are 33.3% off, but four items are only 25% off because the fourth is a full-priced leftover. The BOGO calculator shows the discount and price per item for the quantity you enter."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CartMath",
+      "item": "https://injung2612-collab.github.io/cartmath/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://injung2612-collab.github.io/cartmath/index.html#guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to stack a BOGO offer and a percentage discount",
+      "item": "https://injung2612-collab.github.io/cartmath/guide-stack-bogo-and-percentage-discounts.html"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2286913630720252" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="CartMath home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+          <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+          <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+        </svg>
+      </span>
+      <span>Cart<b>Math</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="size-converter.html">Size Converter</a>
+      <a href="discount-calculator.html">Discount &amp; Tax</a>
+      <a href="bogo-calculator.html">BOGO Deals</a>
+      <a href="import-duty.html">Import Duty</a>
+      <a href="unit-price.html">Unit Price</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap" style="padding-top:34px">
+    <span class="tag">Guide</span>
+    <h1>How to stack a BOGO offer and a percentage discount</h1>
+    <p class="lede" style="max-width:64ch">A store advertises “buy 1, get 1 50% off” and emails you an “extra 20% off” code. Two discounts, one cart — the question is which one comes first, and whether the order changes what you pay. Here is the order most US receipts follow, a real cart worked line by line, and the cases where order really does matter.</p>
+    <p class="small">By CartMath · Reviewed <time datetime="2026-12-21">21 December 2026</time> · 7 minute read</p>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="prose">
+        <p>Two signs, one checkout. The shelf tag says “Buy 1, get 1 50% off” and a banner at the top of the site says “extra 20% off with code”. Both are real offers, but they are not two separate piles of money — one is applied to the items, the other to what is left after it. Work out which order a store uses and you can tell, before you press <em>Pay</em>, whether the stack is a real bargain or just a louder way of saying 30% off.</p>
+<p>This guide walks through the order a typical US receipt follows, works a two-shirt cart line by line, and shows the three cases where the order genuinely changes what you pay. If you want to check a specific cart as you read, the <a href="bogo-calculator.html">BOGO &amp; multi-buy calculator</a> and the <a href="discount-calculator.html">stackable discount &amp; sales tax calculator</a> do the same arithmetic on your own numbers.</p>
+
+<h2 id="order">The order of operations on a US receipt</h2>
+<p>Retail promotions arrive as items, carts and codes, and most US stores apply them from the smallest unit up to the largest. A receipt typically follows these steps:</p>
+<ol class="steps">
+  <li><strong>Item-level multi-buy first.</strong> “Buy 1, get 1 free”, “buy 2, get 1 free” and “3 for $30” are resolved per group of qualifying items before anything is done to the cart. When two items in a group have different prices, most US retailers put the free or half-price discount on the cheaper one.</li>
+  <li><strong>Percentage discounts next.</strong> A sale price or a percent-off code comes off the balance left by step 1. A $40 shirt that has already been marked down by the BOGO becomes the base for the 20% code.</li>
+  <li><strong>Fixed-dollar amounts last.</strong> A $10-off coupon or a gift card is taken off the smaller balance. If a store ever lets you choose the order, this is the way round that leaves you paying the least — the same rule the <a href="discount-calculator.html">discount calculator</a> follows.</li>
+  <li><strong>Shipping is added</strong> after the discounts, and whether sales tax applies to it depends on the state.</li>
+  <li><strong>Sales tax is charged last</strong>, on the discounted amount you actually pay (plus taxable shipping). It is never charged on the sticker price when a discount lowered that price.</li>
+</ol>
+<p>Cashback from a shopping portal is not part of this sequence at all. It is paid after the purchase, on whatever you paid at the register, which is why a portal rebate simply multiplies the final total rather than changing any line on the receipt.</p>
+<p>Stores are allowed to follow their own order, of course. A few apply every percent coupon to the original price instead of the reduced one; the <em>Advanced</em> option in the discount calculator (“Percent coupons are calculated on”) covers that case.</p>
+
+<h2 id="example">A real cart, worked line by line</h2>
+<p>Two $40 shirts from a store running “Buy 1, get 1 50% off”, an emailed code for an extra 20% off, and delivery to a Texas address: 6.25% state sales tax plus 2% local add-on, so 8.25% in total.</p>
+<div class="table-wrap">
+  <table class="data">
+    <caption>Two $40 shirts: BOGO 50% off stacked with an extra 20% code and 8.25% sales tax</caption>
+    <thead><tr><th>Step</th><th class="num">Amount</th><th>What happened</th></tr></thead>
+    <tbody>
+      <tr><td>Sticker price (2 × $40)</td><td class="num">$80.00</td><td>—</td></tr>
+      <tr><td>Buy 1, get 1 50% off</td><td class="num">−$20.00</td><td>$40 for the first shirt, $20 for the second: you pay $60 for $80 of goods, which is 25% off</td></tr>
+      <tr><td>Extra 20% off code</td><td class="num">−$12.00</td><td>20% of $60, not of $80</td></tr>
+      <tr><td>Discounted subtotal</td><td class="num">$48.00</td><td>This is the amount that will be taxed</td></tr>
+      <tr><td>Sales tax at 8.25%</td><td class="num">+$3.96</td><td>8.25% × $48.00</td></tr>
+      <tr class="hit"><td>You pay</td><td class="num">$51.96</td><td>$28.04 below sticker, 35.1% off</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Compare that with the same two shirts in a plain 30% off sale: $56.00 plus $4.62 tax, or $60.62. The stacked deal is $8.66 cheaper than the simple 30% sale. It is <em>not</em> 70% off, and it is not 45% off either: the advertised “50% + 20%” adds up to 60% only if the discounts were added together, and they never are. A quarter off, then a fifth off the remainder, comes to 40% off the merchandise and 35.1% off the total with tax.</p>
+<div class="callout"><p><strong>Why tax matters to the comparison.</strong> A discount cuts the tax line too. Here tax fell from $6.60 on the full $80 price to $3.96 after the discounts. That is why two offers that look 5% apart can end up only 3% apart once the state gets its share.</p></div>
+
+<h2 id="order-matters">When the order changes the answer</h2>
+<h3>1. A percent-off code and a BOGO usually commute</h3>
+<p>A BOGO that takes a fixed fraction off the price is just another percentage discount. “Buy 1, get 1 50% off” is 25% off a pair; “buy 2, get 1 free” is 33.3% off a group of three; “buy 3, get 2 free” is 40% off five. Because percentages multiply, the order does not matter: 0.75 × 0.80 is the same as 0.80 × 0.75. Whether the code is applied before or after the BOGO in this case, $80 of shirts ends up at $48.</p>
+<p>What can differ is a cent of rounding if a store rounds the half-price item before applying the code — for example, half of $19.99 rounds to $10.00. That is a rounding artefact, not a reason to restack the cart.</p>
+
+<h3>2. A fixed-dollar coupon does not commute</h3>
+<p>Take two $30 candles on “Buy 1, get 1 50% off” with a $10-off-$40 coupon:</p>
+<ul>
+  <li><strong>Store’s usual order</strong> (BOGO first): $60 → $45 after the BOGO → $10 off $45 → <strong>$35.00</strong> (41.7% off).</li>
+  <li><strong>Reverse order</strong> ($10 off first): $60 → $50 → the 25% BOGO discount → <strong>$37.50</strong>.</li>
+</ul>
+<p>A $2.50 difference on the same two offers. The reason is simple: a percentage takes a bigger bite when the balance is larger and a fixed dollar amount is worth more when it comes off a smaller balance. Percent first, dollars last. Stores apply their own coupons in their own order, so treat this as the tie-breaker for the choices you do control — a gift card, a store credit, or a cart-level code applied at checkout.</p>
+
+<h3>3. Fixed-price bundles behave differently</h3>
+<p>“3 for $30” is not a percentage; it is a new price for three items. If the regular price is $12.99 each, three cost $38.97 at regular price, so the bundle is 23% off and works out to $10 each. A 25% off everything sale on the regular price would cost $29.24 for three — 76 cents cheaper than the bundle. If a store also lets a 25% code apply to the bundle price, three would be $22.50, but most exclude bundle prices from extra coupons. Enter the bundle quantity and price in the <a href="bogo-calculator.html">BOGO calculator</a> to see the per-item price and where it ranks against the standard offers.</p>
+
+<h3>4. Whole groups only — leftovers change the rate</h3>
+<p>Multi-buy offers only pay out on complete groups. On “buy 2, get 1 free”, three items are 33.3% off; four items are one group of three plus one full-priced item, so the discount falls to 25%. Before adding a filler item to reach a group, check that you would buy it anyway — adding a $15 item you do not need to save $20 on a $60 cart is not a saving.</p>
+
+<h3>5. Mixed prices are discounted on the cheaper item</h3>
+<p>Put a $50 bag and a $20 accessory together on “buy 1, get 1 free” and most stores make the accessory free: you pay $50 for $70 of goods, which is 28.6% off, not 50%. If you are mixing prices, enter the cheaper item’s price in the BOGO calculator to see the discount you are guaranteed.</p>
+
+<h2 id="tax">Where sales tax fits in</h2>
+<p>Sales tax comes after every discount, so the BOGO, the code and any dollar-off coupon each lower the tax too. That is true in every state with a statewide sales tax; two exceptions are worth knowing. A store coupon reduces the taxable price, but a manufacturer coupon is reimbursed by the manufacturer and in some states tax is charged on the price before it. Shipping is taxable in roughly half the states when the item itself is taxable. Both rules vary by state, and our <a href="guide-us-sales-tax-for-online-shoppers.html">guide to US sales tax for online shoppers</a> explains them with the state table.</p>
+
+<h2 id="check">Check your own cart in four steps</h2>
+<ol class="steps">
+  <li><strong>Resolve the BOGO first.</strong> Open the <a href="bogo-calculator.html">BOGO calculator</a>, enter the price of one item, pick the offer and set the quantity. Multiply the “price per item” it shows by the quantity to get the subtotal after the multi-buy.</li>
+  <li><strong>Apply the code on top.</strong> Open the <a href="discount-calculator.html">discount calculator</a> and enter that subtotal as “Price before discounts”. Put the extra code in as a coupon (or as the sale discount if there is only one).</li>
+  <li><strong>Add tax and shipping.</strong> Choose the delivery state and add the county or city percentage if you know it. Tick “Charge sales tax on shipping too” only if a previous receipt in that state showed tax on delivery.</li>
+  <li><strong>Compare like with like.</strong> Compare the final total after tax and shipping with the other store’s final total after tax and shipping. A 30% discount with $9.95 shipping can lose to a 20% discount with free delivery.</li>
+</ol>
+<div class="callout"><p><strong>The one-line version:</strong> multi-buy first, percentage next, dollar amount last, sales tax on whatever is left. When a store breaks that order, its own extra percentage applies to its own balance — the totals will tell you which way it went.</p></div>
+
+        <h2 id="faq">Questions people ask</h2>
+        <details class="faq" open>
+          <summary>Does the order of a BOGO offer and a percent-off code change the total?</summary>
+          <div class="faq-body"><p>Usually not. A BOGO that takes a fixed fraction off the price (free, or 50% off the second item) is a percentage discount, and percentages multiply, so 50% off the second item followed by 20% off the pair gives the same total as 20% off first. Order does change the answer when a fixed-dollar coupon or a fixed-price bundle like “3 for $30” is involved.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Does a coupon apply before or after the BOGO discount?</summary>
+          <div class="faq-body"><p>On most US receipts the item-level promotion (the BOGO) is applied first to each group of items, and the cart-level coupon is then taken off the balance that is left. A coupon that requires a minimum spend is usually tested against the subtotal before the coupon, but store policies differ, so check the offer terms.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Is “buy 1 get 1 50% off” plus 20% off the same as 45% off?</summary>
+          <div class="faq-body"><p>No. Buy 1 get 1 50% off is 25% off the pair (you pay 1.5 prices for two items). Stacking an extra 20% off the discounted price gives 25% + 20% of the remaining 75% = 40% off the regular price, not 45%.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Is sales tax charged before or after the stacked discounts?</summary>
+          <div class="faq-body"><p>After. In US states with a sales tax, the tax base is the price you actually pay, so the BOGO, the coupon and any extra discount all lower the taxable amount. See the US sales tax guide for the exceptions, such as manufacturer coupons in some states.</p></div>
+        </details>
+        <details class="faq">
+          <summary>How many items should I add to get the full BOGO discount?</summary>
+          <div class="faq-body"><p>Enough to make whole groups of the offer size. On “buy 2, get 1 free” three items are 33.3% off, but four items are only 25% off because the fourth is a full-priced leftover. The BOGO calculator shows the discount and price per item for the quantity you enter.</p></div>
+        </details>
+        <p class="updated">Last reviewed <time datetime="2026-12-21">21 December 2026</time>. Offer wording and exclusions vary by retailer — check the promotion&#x27;s terms, especially which item in a pair receives the discount.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-box leaderboard">Ad space · 728×90 leaderboard (320×100 on mobile)</div>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <section class="partner">
+      <div>
+        <h3>Stack cashback on top of the discount</h3>
+        <p>Cashback portals pay back a percentage of what you spend at thousands of stores. Start the purchase from the portal and it tracks automatically — no codes to copy.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-ghost" href="#" data-affiliate="rakuten" rel="sponsored nofollow">Rakuten</a>
+        <a class="btn btn-ghost" href="#" data-affiliate="topcashback" rel="sponsored nofollow">TopCashback</a>
+      </div>
+      <p class="disclosure"><strong>Affiliate disclosure:</strong> CartMath takes part in Rakuten's affiliate program and TopCashback's Refer-a-Friend program. We may earn a commission or referral reward when you click one of these partner links and shop, sign up or refer a friend — at no extra cost to you. Rewards, rates and eligibility are set by each portal, can change at any time, and are paid only when that portal's conditions are met. <a href="terms.html#affiliate">Full affiliate disclosure</a>.</p>
+    </section>
+  </div>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="section-head"><h2>More CartMath guides</h2></div>
+      <ul>
+          <li><a href="guide-us-sales-tax-for-online-shoppers.html">US sales tax basics for online shoppers</a> — Why the same order costs different amounts in different US states: state rates vs local add-ons, marketplace collection, tax after discounts, and how to estimate the real total.</li>
+          <li><a href="guide-us-import-duty-and-shipping-weight.html">How to estimate US import duty and shipping weight on an international order</a> — A practical walkthrough of US customs duty on an international order — customs value, HTS duty rates, the suspended $800 de minimis rule, the MPF fee — plus how carriers turn a box&#x27;s size into billable dimensional weight.</li>
+          <li><a href="guide-clothing-size-conversion-us-uk-eu-kr.html">Clothing size conversion: US, UK, EU and KR, with measurement tips</a> — How US, UK, EU and Korean clothing sizes line up for women, men and kids, with tables in inches and centimetres and a simple way to measure yourself before ordering online.</li>
+      </ul>
+      <p class="small">Related tools: <a href="discount-calculator.html">stackable discount &amp; sales tax calculator</a> · <a href="bogo-calculator.html">BOGO &amp; multi-buy calculator</a> · <a href="import-duty.html">import duty &amp; shipping weight estimator</a> · <a href="size-converter.html">size converter</a> · <a href="unit-price.html">unit price comparator</a>. <a href="index.html#guides">All guides</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html" aria-label="CartMath home">
+          <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 5h2.2l2.3 9.6a1.9 1.9 0 0 0 1.85 1.4h7.2a1.9 1.9 0 0 0 1.85-1.45L20.8 8H7"/>
+          <circle cx="10.6" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+          <circle cx="18" cy="19.6" r="1.15" fill="#fff" stroke="none"/>
+        </svg>
+      </span>
+          <span>Cart<b>Math</b></span>
+        </a>
+        <p>Free shopping calculators for sizes, stacked discounts, BOGO deals, import duty and unit pricing. Everything runs in your browser — nothing you type is sent to a server.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="size-converter.html">Size converter</a></li>
+          <li><a href="discount-calculator.html">Discount &amp; sales tax</a></li>
+          <li><a href="bogo-calculator.html">BOGO &amp; multi-buy discount</a></li>
+          <li><a href="import-duty.html">Import duty &amp; shipping weight</a></li>
+          <li><a href="unit-price.html">Unit price comparator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html#guides">Guides</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CartMath · part of <a href="https://injung2612-collab.github.io/">Injung's Toolbox</a>.</span>
+      <span>Some outbound links are partner links — <a href="terms.html#affiliate">affiliate disclosure</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
