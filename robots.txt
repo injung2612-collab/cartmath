@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://injung2612-collab.github.io/cartmath/sitemap.xml
+Sitemap: https://tools.wellnessmomjoy.com/cartmath/sitemap.xml
